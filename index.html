@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" as="image" href="images/pcb/bench.webp"><link rel="preload" as="image" href="images/pcb/lcd.webp"><link rel="preload" as="image" href="images/pcb/board.webp"><link rel="preload" as="image" href="images/pcb/plug.webp"><link rel="preload" as="image" href="images/pcb/port.webp">
+<link rel="preload" as="image" href="images/pcb/bench.webp"><link rel="preload" as="image" href="images/pcb/mat.webp"><link rel="preload" as="image" href="images/pcb/lcd.webp"><link rel="preload" as="image" href="images/pcb/board.webp"><link rel="preload" as="image" href="images/pcb/plug.webp"><link rel="preload" as="image" href="images/pcb/port.webp">
 <title>Portfolio · Electrical &amp; Electronics Engineer</title>
 <meta name="description" content="Portfolio of an Electrical and Electronics Engineer: projects, skills, classes and links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -563,6 +563,11 @@ body.adm-full .gal-sort{max-height:52vh}
 body:has(#power){overflow:hidden}
 #power{position:fixed;inset:0;z-index:100;background:#120a06 url(images/pcb/bench.webp) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease;user-select:none;-webkit-user-select:none;overflow:hidden}
 #power.gone{opacity:0;pointer-events:none}
+/* blue anti-static mat lying on the wooden bench */
+#power::before,#power::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+#power::before{inset:clamp(26px,7vh,72px) clamp(14px,7vw,130px);border-radius:14px;background:radial-gradient(ellipse at 38% 30%,rgba(255,244,222,.2),transparent 45%),radial-gradient(ellipse at 44% 40%,transparent 35%,rgba(4,12,22,.6) 100%),url(images/pcb/mat.webp) 0 0/200px;box-shadow:inset 0 0 0 1px rgba(10,28,46,.6),inset 2px 2px 1px 1px rgba(200,228,250,.35),inset -2px -2px 2px 1px rgba(5,16,28,.45),2px 3px 3px rgba(0,0,0,.7),8px 14px 26px rgba(0,0,0,.6)}
+#power::after{left:calc(clamp(14px,7vw,130px) + 14px);bottom:calc(clamp(26px,7vh,72px) + 12px);width:min(184px,42vw);aspect-ratio:230/60;background:url(images/pcb/mat-mark.svg) center/contain no-repeat;filter:brightness(.85)}
+@media (max-width:760px){#power::before{left:7px;right:7px}#power::after{left:auto;right:16px}}
 #power svg{display:block;width:min(86vw,680px);height:auto;max-height:78vh;overflow:visible;filter:drop-shadow(3px 5px 4px rgba(0,0,0,.6)) drop-shadow(10px 20px 26px rgba(0,0,0,.55));transition:transform .9s ease}
 #power.gone svg{transform:scale(1.05)}
 .pw-vc text{font-family:var(--mono);fill:#7df9ff;filter:drop-shadow(0 0 2px rgba(125,249,255,.75));display:none}
@@ -582,7 +587,9 @@ body:has(#power){overflow:hidden}
 #pwPlug.drag{transition:none;cursor:grabbing}
 #power:not(.plugged) #pwPlug:not(.drag) .pw-nudge{animation:nudgeX 1.6s ease-in-out infinite}
 @keyframes nudgeX{50%{transform:translateX(-9px)}}
-.pw-cta{transition:opacity .2s}
+.pw-cta{transition:opacity .2s;fill:#e9ffc2}
+.pw-cta text{paint-order:stroke;stroke:#0b2036;stroke-width:3px;stroke-linejoin:round}
+.pw-cta path{stroke:#e9ffc2;filter:drop-shadow(0 0 1px #0b2036) drop-shadow(0 0 1px #0b2036)}
 .pw-arL{display:none}
 #power.plugged .pw-cta{opacity:0}
 .pw-d2{fill:#c9ff5e;opacity:0;transition:opacity .1s}
@@ -624,7 +631,7 @@ body:has(#power){overflow:hidden}
 @keyframes pwShake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pw-hint{margin-top:16px;font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f3e6d6;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.7)}
 .pw-hint::before{content:"\00a0"}
-#power.go .pw-hint::before{content:"Powering up";color:#a3e635}
+#power.go .pw-hint::before{content:"Powering up";color:#d4ff8a}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 
