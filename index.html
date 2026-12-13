@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" as="image" href="images/pcb/bench.webp"><link rel="preload" as="image" href="images/pcb/mat-w.webp" media="(orientation:landscape)"><link rel="preload" as="image" href="images/pcb/mat-t.webp" media="(orientation:portrait) and (max-width:500px)"><link rel="preload" as="image" href="images/pcb/lcd.webp"><link rel="preload" as="image" href="images/pcb/board.webp"><link rel="preload" as="image" href="images/pcb/plug.webp"><link rel="preload" as="image" href="images/pcb/port.webp">
+<link rel="preload" as="image" href="images/pcb/bench.webp"><link rel="preload" as="image" href="images/pcb/mat-w.webp" media="(orientation:landscape)"><link rel="preload" as="image" href="images/pcb/mat-t.webp?v=2" media="(orientation:portrait) and (max-width:500px)"><link rel="preload" as="image" href="images/pcb/lcd.webp"><link rel="preload" as="image" href="images/pcb/board.webp"><link rel="preload" as="image" href="images/pcb/plug.webp"><link rel="preload" as="image" href="images/pcb/port.webp">
 <title>Portfolio · Electrical &amp; Electronics Engineer</title>
 <meta name="description" content="Portfolio of an Electrical and Electronics Engineer: projects, skills, classes and links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -566,7 +566,7 @@ body:has(#power){overflow:hidden}
 /* blue anti-static mat lying on the wooden bench: Blender renders (with their own shadow) for wide, tablet and phone screens */
 #power::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);width:min(91.5vw,146.5vh);aspect-ratio:1320/855;background:url(images/pcb/mat-w.webp) center/100% 100% no-repeat}
 @media (orientation:portrait){#power::before{width:min(103.5vw,76.5vh);aspect-ratio:870/1080;background-image:url(images/pcb/mat-m.webp)}}
-@media (orientation:portrait) and (max-width:500px){#power::before{width:calc((100vw - 14px)*441/361);height:min(98vh,calc((100vw - 14px)*780/361));aspect-ratio:auto;background-image:url(images/pcb/mat-t.webp)}}
+@media (orientation:portrait) and (max-width:500px){#power::before{width:calc((100vw - 14px)*441/361);height:min(98vh,calc((100vw - 14px)*580/361));aspect-ratio:auto;background-image:url(images/pcb/mat-t.webp?v=2)}}
 #power svg{display:block;width:min(86vw,680px);height:auto;max-height:78vh;overflow:visible;transition:transform .9s ease}
 #power.gone svg{transform:scale(1.05)}
 .pw-vc text{font-family:var(--mono);fill:#7df9ff;filter:drop-shadow(0 0 2px rgba(125,249,255,.75));display:none}
@@ -574,6 +574,7 @@ body:has(#power){overflow:hidden}
 @media(max-width:760px){
   /* phones: the USB-C port moves to the bottom edge of the board and the cable hangs straight down */
   #power{justify-content:flex-start;padding-top:8vh}
+  @media (orientation:portrait) and (max-width:500px){#power{padding-top:max(5vh,calc(50vh - 69vw + 28px));padding-top:max(5vh,calc(50dvh - 69vw + 28px))}}
   #power.ask{justify-content:center;padding-top:0}
   #power svg{width:92vw;margin:0}
   #power .pw-usb{transform:translate(400px,331px) rotate(90deg) translate(-532px,-195px)}
