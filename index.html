@@ -567,8 +567,8 @@ body:has(#power){overflow:hidden}
 #power::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);width:min(91.5vw,146.5vh);aspect-ratio:1320/855;background:url(images/pcb/mat-w.webp) center/100% 100% no-repeat}
 @media (orientation:portrait){#power::before{width:min(103.5vw,76.5vh);aspect-ratio:870/1080;background-image:url(images/pcb/mat-m.webp)}}
 @media (orientation:portrait) and (max-width:500px){#power::before{width:calc((100vw - 14px)*441/361);height:min(98vh,calc((100vw - 14px)*580/361));aspect-ratio:auto;background-image:url(images/pcb/mat-t.webp?v=2)}}
-#power svg{display:block;width:min(86vw,680px);height:auto;max-height:78vh;overflow:visible;transition:transform .9s ease}
-#power.gone svg{transform:scale(1.05)}
+#power>svg{display:block;width:min(86vw,680px);height:auto;max-height:78vh;overflow:visible;transition:transform .9s ease}
+#power.gone>svg{transform:scale(1.05)}
 .pw-vc text{font-family:var(--mono);fill:#7df9ff;filter:drop-shadow(0 0 2px rgba(125,249,255,.75));display:none}
 #power.on .pw-vc text{display:inline}
 @media(max-width:760px){
@@ -576,7 +576,7 @@ body:has(#power){overflow:hidden}
   #power{justify-content:flex-start;padding-top:8vh}
   @media (orientation:portrait) and (max-width:500px){#power{padding-top:max(5vh,calc(50vh - 69vw + 28px));padding-top:max(5vh,calc(50dvh - 69vw + 28px))}}
   #power.ask{justify-content:center;padding-top:0}
-  #power svg{width:92vw;margin:0}
+  #power>svg{width:92vw;margin:0}
   #power .pw-usb{transform:translate(400px,331px) rotate(90deg) translate(-532px,-195px)}
   #power .pw-arD{display:none}
   #power .pw-arL{display:inline}
@@ -620,14 +620,52 @@ body:has(#power){overflow:hidden}
 #power .pw-lcd.done .pw-scr{animation:lcdOk .5s ease}
 @keyframes lcdOk{40%{filter:brightness(1.25)}}
 #power{gap:0}
-#power svg{max-height:70vh}
+#power>svg{max-height:70vh}
 /* step 1 shows only the LCD, step 2 only the board */
 #power.ask{justify-content:center}
-#power.ask svg,#power.ask .pw-hint,#power:not(.ask) .pw-lcd{display:none}
+#power.ask>svg,#power.ask .pw-hint,#power:not(.ask) .pw-lcd{display:none}
 #power.ask .pw-lcd{width:min(470px,92vw);margin:0;animation:pwIn .5s ease backwards}
-#power:not(.ask) svg{animation:pwIn .6s ease backwards}
+#power:not(.ask)>svg{animation:pwIn .6s ease backwards}
 @keyframes pwIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
 .pw-lcd.shake{animation:pwShake .4s}
+/* step 0: a dark bench and a desk lamp (Blender renders); pulling its string lights the bench and shows the name LCD */
+.pw-dim{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .9s ease}
+.pw-dim::before,.pw-dim::after{content:"";position:absolute;inset:0;transition:opacity .35s ease}
+.pw-dim::before{background:rgba(1,3,8,.9)}
+.pw-dim::after{opacity:0;background:radial-gradient(ellipse 75vmax 60vmax at 50% 56%,rgba(1,3,8,0) 18%,rgba(1,3,8,.42) 52%,rgba(1,3,8,.8))}
+#power.lit .pw-dim::before{opacity:0}
+#power.lit .pw-dim::after{opacity:1}
+#power:not(.ask) .pw-dim{opacity:0}
+#power:not(.ask) .pw-desk{display:none}
+.pw-desk{position:relative;z-index:1;width:min(470px,92vw);margin-top:calc(min(470px,92vw)*.56);margin-left:calc(min(470px,92vw)*.34);container-type:inline-size}
+.pw-desk .pw-lcd{z-index:1}
+#power.ask .pw-lcd{animation:none;transition:opacity .5s ease .1s,visibility 0s .6s}
+#power.ask:not(.lit) .pw-lcd{opacity:0;visibility:hidden}
+#power.ask.lit .pw-lcd{visibility:visible;transition:opacity .5s ease .15s,visibility 0s;animation:pwIn .6s ease .15s backwards}
+.pw-pool{position:absolute;left:-45cqw;top:-62cqw;width:190cqw;height:170cqw;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(ellipse 50% 46% at 50% 52%,rgba(255,206,140,.5),rgba(255,190,120,.2) 45%,transparent 75%);mix-blend-mode:screen}
+#power.lit .pw-pool{opacity:1;animation:lampOn .45s steps(1) backwards}
+.pw-lamp{position:absolute;left:-64.3cqw;top:-73cqw;width:120cqw;aspect-ratio:1020/1019;z-index:2;pointer-events:none}
+.pw-lamp img{position:absolute;left:0;top:0;width:100%;height:100%}
+.pw-lamp img.on{left:23.43%;top:13.64%;width:62.45%;height:63.2%;opacity:0;transition:opacity .25s}
+#power.lit .pw-lamp img.on{opacity:1;animation:lampOn .45s steps(1) backwards}
+@keyframes lampOn{0%{opacity:.7}18%{opacity:.08}34%{opacity:.85}48%{opacity:.25}62%{opacity:1}}
+.pw-lamp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pw-cord{pointer-events:auto;cursor:grab;touch-action:none;outline:none}
+.pw-cord:focus-visible ellipse{stroke:#a3e635;stroke-width:4}
+.pw-cord,.pw-cordline{transition:transform .45s cubic-bezier(.3,1.9,.5,1),d .45s cubic-bezier(.3,1.9,.5,1)}
+.pw-lamp.pull .pw-cord,.pw-lamp.pull .pw-cordline{transition:none}
+#power:not(.lit) .pw-cord{animation:cordSway 2.6s ease-in-out infinite;transform-origin:702px 407px}
+@keyframes cordSway{25%{rotate:2.5deg}75%{rotate:-2.5deg}}
+.pw-pull{position:absolute;left:23cqw;top:-15cqw;z-index:2;margin:0;font:600 clamp(11px,2.9cqw,13px) var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd79a;text-shadow:0 0 8px rgba(255,180,80,.55),0 1px 2px #000;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.pw-pull::before{content:"\2190\00a0"}
+#power.lit .pw-pull{opacity:0}
+@media (orientation:portrait) and (max-width:500px){
+  .pw-desk{margin-top:calc(92vw*.62);margin-left:0}
+  .pw-lamp{left:-19.3cqw;top:-70.8cqw;width:86cqw}
+  .pw-pull{left:46cqw;top:-32cqw}
+  .pw-pool{left:-50cqw;top:-80cqw;width:200cqw;height:190cqw}
+}
+@media(prefers-reduced-motion:reduce){#power .pw-cord,#power.lit .pw-lamp img.on,#power.lit .pw-pool{animation:none}}
 @keyframes pwShake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pw-hint{margin-top:16px;font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f3e6d6;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.7)}
 .pw-hint::before{content:"\00a0"}
@@ -717,6 +755,22 @@ html[data-theme="light"] .thm .sun{stroke:#fbbf24;filter:drop-shadow(0 0 3px #fb
 </head>
 <body>
 <div id="power" class="ask">
+  <div class="pw-dim" aria-hidden="true"></div>
+  <div class="pw-desk">
+  <div class="pw-pool" aria-hidden="true"></div>
+  <div class="pw-lamp">
+    <img src="images/pcb/lamp-off.webp" alt="" width="1020" height="1019" decoding="async">
+    <img class="on" src="images/pcb/lamp-on.webp" alt="" width="637" height="644" decoding="async">
+    <svg viewBox="0 0 1020 1019" aria-hidden="true"><defs><radialGradient id="pwBead" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#c9ccd2"/><stop offset="1" stop-color="#4a4f57"/></radialGradient></defs>
+      <path class="pw-cordline" d="M702 407V547" fill="none" stroke="#c7ccd4" stroke-width="3.2" stroke-linecap="round"/>
+      <g class="pw-cord" id="pwCord" role="button" tabindex="0" aria-label="Pull the lamp string to turn on the light">
+        <circle cx="702" cy="560" r="46" fill="transparent"/>
+        <path d="M702 543v6" stroke="#9aa0a8" stroke-width="5"/>
+        <ellipse cx="702" cy="562" rx="11" ry="14" fill="url(#pwBead)" stroke="#33373d" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+  <p class="pw-pull" aria-hidden="true">Pull the string</p>
   <form class="pw-lcd" id="pwLcd" autocomplete="off" onsubmit="return false">
     <div class="pw-bz"><div class="pw-scr">
       <div class="pw-row" id="pwLcd1">ENTER YOUR NAME:</div>
@@ -724,6 +778,7 @@ html[data-theme="light"] .thm .sun{stroke:#fbbf24;filter:drop-shadow(0 0 3px #fb
     </div></div>
     <div class="pw-lcdfoot"><button type="submit" id="pwOk">OK ⏎</button></div>
   </form>
+  </div>
   <svg viewBox="0 0 560 360">
     <defs>
       <pattern id="pwPix" width="2" height="2" patternUnits="userSpaceOnUse">
@@ -1922,7 +1977,7 @@ addEventListener("resize", jrProgress);
 /* ---------- power-on intro ---------- */
 (() => {
   const pw = $("#power"); if(!pw) return;
-  const plug = $("#pwPlug"), svg = $("svg", pw), L1 = $("#pwL1"), L2 = $("#pwL2"), L3 = $("#pwL3"), GAP = 64;
+  const plug = $("#pwPlug"), svg = $(":scope>svg", pw), L1 = $("#pwL1"), L2 = $("#pwL2"), L3 = $("#pwL3"), GAP = 64;
   let done = false, x0 = null, off = 0;
 
   /* name typed on the LCD: remembered in this browser, and logged (name + time) to the owner's Google Sheet */
@@ -1942,6 +1997,23 @@ addEventListener("resize", jrProgress);
     logVisit(n);
     setTimeout(() => { pw.classList.remove("ask"); plug.focus({preventScroll: true}); }, 650);   /* step 2: the board */
   });
+  /* step 0: pull the lamp string (drag it down, or tap / press Enter) to switch the light on; the name LCD appears in its light */
+  const cord = $("#pwCord"), cline = $(".pw-cordline", pw), lampEl = $(".pw-lamp", pw), fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const setPull = d => { cord.style.transform = d ? `translateY(${d}px)` : ""; cline.setAttribute("d", `M702 407V${547 + d}`); };
+  const toggleLamp = () => {
+    const on = !pw.classList.contains("lit"); pw.classList.toggle("lit", on);
+    cord.setAttribute("aria-label", on ? "Pull the lamp string to turn off the light" : "Pull the lamp string to turn on the light");
+    if(on && fine) setTimeout(() => nameIn.focus({preventScroll: true}), 250);
+  };
+  const yank = () => { lampEl.classList.add("pull"); setPull(46); requestAnimationFrame(() => requestAnimationFrame(() => { lampEl.classList.remove("pull"); setPull(0); })); toggleLamp(); };
+  let py = null, pd = 0, pt = 0;
+  const unit = () => 1020 / lampEl.getBoundingClientRect().width;        /* screen px -> svg units */
+  cord.addEventListener("pointerdown", e => { py = e.clientY; pd = 0; pt = performance.now(); lampEl.classList.add("pull"); cord.setPointerCapture(e.pointerId); e.preventDefault(); });
+  cord.addEventListener("pointermove", e => { if(py === null) return; pd = Math.max(0, Math.min(120, (e.clientY - py) * unit())); setPull(pd); });
+  const let_go = () => { if(py === null) return; py = null; lampEl.classList.remove("pull"); setPull(0);
+    if(pd > 30 || (pd < 8 && performance.now() - pt < 400)) toggleLamp(); };
+  cord.addEventListener("pointerup", let_go); cord.addEventListener("pointercancel", let_go);
+  cord.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); yank(); } });
   nameIn.addEventListener("input", () => { lcd.classList.remove("done"); lcd1.textContent = "ENTER YOUR NAME:"; });
   const vert = () => matchMedia("(max-width: 760px)").matches;   /* phones: port on the bottom edge, plug moves up */
   /* one log entry per name per browser session; skipped on localhost so testing doesn't fill the sheet */
@@ -2024,7 +2096,7 @@ addEventListener("resize", jrProgress);
   plug.addEventListener("pointerup", up);
   plug.addEventListener("pointercancel", up);
   plug.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); plugIn(); } });
-  if(matchMedia("(hover: hover) and (pointer: fine)").matches) nameIn.focus({preventScroll: true});
+  if(matchMedia("(hover: hover) and (pointer: fine)").matches) $("#pwCord").focus({preventScroll: true});
 })();
 
 /* ---------- drone cursor ----------
@@ -2036,7 +2108,7 @@ addEventListener("resize", jrProgress);
   document.documentElement.classList.add("drone-on");
   let x = -100, y = -100, cx = x, cy = y, v = 0, tilt = 0, raf = 0, last = 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const HOT = "a,button,label,summary,[data-lb],[data-pstep],[data-pscroll],[data-roll],[data-lbstep],#logo,.port,.prj-media,#pwPlug";
+  const HOT = "a,button,label,summary,[data-lb],[data-pstep],[data-pscroll],[data-roll],[data-lbstep],#logo,.port,.prj-media,#pwPlug,.pw-cord";
   const TEXT = "input,textarea,select,[contenteditable],iframe";
   /* glide: close the gap to the pointer by a share that depends on real time, so it looks the same at 60 or 144 Hz
      and evens out irregular mouse reports; it is level and exactly on the pointer within about a tenth of a second */
