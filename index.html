@@ -564,11 +564,9 @@ body:has(#power){overflow:hidden}
 #power{position:fixed;inset:0;z-index:100;background:#120a06 url(images/pcb/bench.webp) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease;user-select:none;-webkit-user-select:none;overflow:hidden}
 #power.gone{opacity:0;pointer-events:none}
 #power{--mw:min(91.5vw,146.5vh);--mm:.0303;--dw:min(470px,92vw,52vh)}
-/* lamp step: the mat slides right so the lamp can stand on the wooden bench beside it */
-#power.ask::before{transform:translate(calc(-50% + var(--mw)*(.5 - var(--mm)) - var(--dw)*.42),-50%)}
-@media (orientation:portrait) and (max-width:500px){#power{--dw:92vw}#power.ask::before{transform:translate(-50%,calc(var(--dw)*.085 - (100vw - 14px)*40/361))}}
+@media (orientation:portrait) and (max-width:500px){#power{--dw:92vw}}
 /* blue anti-static mat lying on the wooden bench: Blender renders (with their own shadow) for wide, tablet and phone screens */
-#power::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);transition:transform .9s cubic-bezier(.6,0,.2,1);width:var(--mw);aspect-ratio:1320/855;background:url(images/pcb/mat-w.webp) center/100% 100% no-repeat}
+#power::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--mw);aspect-ratio:1320/855;background:url(images/pcb/mat-w.webp) center/100% 100% no-repeat}
 @media (orientation:portrait){#power{--mw:min(103.5vw,76.5vh);--mm:.046}#power::before{aspect-ratio:870/1080;background-image:url(images/pcb/mat-m.webp)}}
 @media (orientation:portrait) and (max-width:500px){#power::before{width:calc((100vw - 14px)*441/361);height:min(98vh,calc((100vw - 14px)*580/361));aspect-ratio:auto;background-image:url(images/pcb/mat-t.webp?v=2)}}
 #power>svg{display:block;width:min(86vw,680px);height:auto;max-height:78vh;overflow:visible;transition:transform .9s ease}
@@ -641,7 +639,7 @@ body:has(#power){overflow:hidden}
 #power.lit .pw-dim::after{opacity:1}
 #power:not(.ask) .pw-dim{opacity:0}
 #power:not(.ask) .pw-desk{display:none}
-.pw-desk{position:relative;z-index:1;width:var(--dw);margin-top:calc(var(--dw)*.95);margin-left:calc(var(--dw)*.436);container-type:inline-size}
+.pw-desk{position:relative;z-index:1;width:var(--dw);margin-top:calc(var(--dw)*.85);container-type:inline-size}
 #power.ask .pw-desk .pw-lcd{width:100%}
 .pw-desk .pw-lcd{z-index:1}
 #power.ask .pw-lcd{animation:none;transition:opacity .5s ease .1s,visibility 0s .6s}
@@ -649,29 +647,33 @@ body:has(#power){overflow:hidden}
 #power.ask.lit .pw-lcd{visibility:visible;transition:opacity .5s ease .15s,visibility 0s;animation:pwIn .6s ease .15s backwards}
 .pw-pool{position:absolute;left:-45cqw;top:-62cqw;width:190cqw;height:170cqw;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(ellipse 50% 46% at 50% 52%,rgba(255,206,140,.5),rgba(255,190,120,.2) 45%,transparent 75%);mix-blend-mode:screen}
 #power.lit .pw-pool{opacity:1;animation:lampOn .45s steps(1) backwards}
-.pw-lamp{position:absolute;left:-80.4cqw;top:-121.75cqw;width:150cqw;aspect-ratio:1020/1019;z-index:2;pointer-events:none}
+.pw-lamp{position:absolute;left:calc(var(--bx) - var(--lw)*.2912 - 50vw + 50cqw);top:calc(var(--dw)*var(--ky)*-1 - var(--lw)*.2976);width:var(--lw);aspect-ratio:1200/864;z-index:2;pointer-events:none}
+.pw-string{position:absolute;z-index:3;width:13cqw;height:26cqw;overflow:visible;pointer-events:none;touch-action:none}
 .pw-lamp img{position:absolute;left:0;top:0;width:100%;height:100%}
-.pw-lamp img.on{left:23.43%;top:13.64%;width:62.45%;height:63.2%;opacity:0;transition:opacity .25s}
+.pw-lamp img.on{left:20.583%;top:17.245%;width:68.417%;height:61.458%;opacity:0;transition:opacity .25s}
 #power.lit .pw-lamp img.on{opacity:1;animation:lampOn .45s steps(1) backwards}
 @keyframes lampOn{0%{opacity:.7}18%{opacity:.08}34%{opacity:.85}48%{opacity:.25}62%{opacity:1}}
-.pw-lamp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pw-cord{pointer-events:auto;cursor:grab;touch-action:none;outline:none}
 .pw-cord:focus-visible ellipse{stroke:#a3e635;stroke-width:4}
 .pw-cord,.pw-cordline{transition:transform .45s cubic-bezier(.3,1.9,.5,1),d .45s cubic-bezier(.3,1.9,.5,1)}
-.pw-lamp.pull .pw-cord,.pw-lamp.pull .pw-cordline{transition:none}
-.pw-swing{transform-origin:702px 407px}
+.pw-string.pull .pw-cord,.pw-string.pull .pw-cordline{transition:none}
+.pw-swing{transform-origin:30px 0}
 #power:not(.lit) .pw-swing{animation:cordSway 2.8s ease-in-out infinite}
 .pw-swing.kick{animation:cordKick 1.6s ease-out}
-.pw-lamp.pull .pw-swing{animation:none}
+.pw-string.pull .pw-swing{animation:none}
 @keyframes cordSway{25%{rotate:3deg}75%{rotate:-3deg}}
 @keyframes cordKick{12%{rotate:7deg}30%{rotate:-5deg}50%{rotate:3deg}70%{rotate:-1.5deg}85%{rotate:.6deg}}
-.pw-pull{position:absolute;left:27cqw;top:-42cqw;z-index:2;margin:0;font:600 clamp(11px,2.9cqw,13px) var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd79a;text-shadow:0 0 8px rgba(255,180,80,.55),0 1px 2px #000;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.pw-pull{position:absolute;z-index:2;margin:0;font:600 clamp(11px,2.9cqw,13px) var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd79a;text-shadow:0 0 8px rgba(255,180,80,.55),0 1px 2px #000;white-space:nowrap;pointer-events:none;transition:opacity .3s}
 .pw-pull::before{content:"\2190\00a0"}
 #power.lit .pw-pull{opacity:0}
+.pw-desk{--bx:40px;--mx:calc(50vw - var(--dw)*.25);--ky:.42;--lw:min(calc((var(--mx) - var(--bx))/.5046),140vh)}
+.pw-string{left:calc(var(--bx) + var(--lw)*.4642 - 50vw + 50cqw - 6.5cqw);top:calc(var(--dw)*var(--ky)*-1 - var(--lw)*.2976 + var(--lw)*.3251)}
+.pw-pull{left:calc(var(--bx) + var(--lw)*.4642 - 50vw + 50cqw + 5cqw);top:calc(var(--dw)*var(--ky)*-1 - var(--lw)*.2976 + var(--lw)*.3251 + 18cqw)}
+@media (orientation:portrait){.pw-desk{--bx:0px}}
 @media (orientation:portrait) and (max-width:500px){
-  .pw-desk{margin-top:calc(var(--dw)*.79);margin-left:0}
-  .pw-lamp{left:-30.3cqw;top:-95.4cqw;width:120cqw}
-  .pw-pull{left:57cqw;top:-32cqw}
+  .pw-desk{margin-top:calc(var(--dw)*.64);--bx:0px;--mx:50vw;--ky:.45}
+  .pw-string{width:16cqw;height:32cqw;left:calc(var(--bx) + var(--lw)*.4642 - 50vw + 50cqw - 8cqw)}
+  .pw-pull{left:auto;right:2cqw;top:calc(var(--dw)*var(--ky)*-1 - var(--lw)*.2976 + var(--lw)*.3251 + 22cqw)}
   .pw-pool{left:-50cqw;top:-80cqw;width:200cqw;height:190cqw}
 }
 @media(prefers-reduced-motion:reduce){#power .pw-swing,#power.lit .pw-lamp img.on,#power.lit .pw-pool{animation:none}}
@@ -768,19 +770,19 @@ html[data-theme="light"] .thm .sun{stroke:#fbbf24;filter:drop-shadow(0 0 3px #fb
   <div class="pw-desk">
   <div class="pw-pool" aria-hidden="true"></div>
   <div class="pw-lamp">
-    <img src="images/pcb/lamp-off.webp" alt="" width="1020" height="1019" decoding="async">
-    <img class="on" src="images/pcb/lamp-on.webp" alt="" width="637" height="644" decoding="async">
-    <svg viewBox="0 0 1020 1019" aria-hidden="true"><defs><radialGradient id="pwBead" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#c9ccd2"/><stop offset="1" stop-color="#4a4f57"/></radialGradient></defs>
-      <g class="pw-swing" id="pwSwing">
-      <path class="pw-cordline" d="M702 407V547" fill="none" stroke="#c7ccd4" stroke-width="3.2" stroke-linecap="round"/>
-      <g class="pw-cord" id="pwCord" role="button" tabindex="0" aria-label="Pull the lamp string to turn on the light">
-        <circle cx="702" cy="560" r="46" fill="transparent"/>
-        <path d="M702 543v6" stroke="#9aa0a8" stroke-width="5"/>
-        <ellipse cx="702" cy="562" rx="11" ry="14" fill="url(#pwBead)" stroke="#33373d" stroke-width="1.5"/>
-      </g>
-      </g>
-    </svg>
+    <img src="images/pcb/lamp-off.webp" alt="" width="1200" height="864" decoding="async">
+    <img class="on" src="images/pcb/lamp-on.webp" alt="" width="821" height="531" decoding="async">
   </div>
+  <svg class="pw-string" viewBox="0 0 60 120" aria-hidden="true"><defs><radialGradient id="pwBead" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#c9ccd2"/><stop offset="1" stop-color="#4a4f57"/></radialGradient></defs>
+    <g class="pw-swing" id="pwSwing">
+      <path class="pw-cordline" d="M30 0V80" fill="none" stroke="#c7ccd4" stroke-width="2" stroke-linecap="round"/>
+      <g class="pw-cord" id="pwCord" role="button" tabindex="0" aria-label="Pull the lamp string to turn on the light">
+        <circle cx="30" cy="90" r="30" fill="transparent"/>
+        <path d="M30 77v5" stroke="#9aa0a8" stroke-width="3.4"/>
+        <ellipse cx="30" cy="92" rx="7.5" ry="9.5" fill="url(#pwBead)" stroke="#33373d" stroke-width="1"/>
+      </g>
+    </g>
+  </svg>
   <p class="pw-pull" aria-hidden="true">Pull the string</p>
   <form class="pw-lcd" id="pwLcd" autocomplete="off" onsubmit="return false">
     <div class="pw-bz"><div class="pw-scr">
@@ -2009,8 +2011,8 @@ addEventListener("resize", jrProgress);
     setTimeout(() => { pw.classList.remove("ask"); plug.focus({preventScroll: true}); }, 650);   /* step 2: the board */
   });
   /* step 0: pull the lamp string (drag it down, or tap / press Enter) to switch the light on; the name LCD appears in its light */
-  const cord = $("#pwCord"), cline = $(".pw-cordline", pw), lampEl = $(".pw-lamp", pw), fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const setPull = d => { cord.style.transform = d ? `translateY(${d}px)` : ""; cline.setAttribute("d", `M702 407V${547 + d}`); };
+  const cord = $("#pwCord"), cline = $(".pw-cordline", pw), lampEl = $(".pw-string", pw), fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const setPull = d => { cord.style.transform = d ? `translateY(${d}px)` : ""; cline.setAttribute("d", `M30 0V${80 + d}`); };
   const swing = $("#pwSwing"), kick = () => { swing.classList.remove("kick"); void swing.getBoundingClientRect(); swing.classList.add("kick"); };
   swing.addEventListener("animationend", () => swing.classList.remove("kick"));
   const toggleLamp = () => { kick();
@@ -2018,13 +2020,13 @@ addEventListener("resize", jrProgress);
     cord.setAttribute("aria-label", on ? "Pull the lamp string to turn off the light" : "Pull the lamp string to turn on the light");
     if(on && fine) setTimeout(() => nameIn.focus({preventScroll: true}), 250);
   };
-  const yank = () => { lampEl.classList.add("pull"); setPull(46); requestAnimationFrame(() => requestAnimationFrame(() => { lampEl.classList.remove("pull"); setPull(0); })); toggleLamp(); };
+  const yank = () => { lampEl.classList.add("pull"); setPull(34); requestAnimationFrame(() => requestAnimationFrame(() => { lampEl.classList.remove("pull"); setPull(0); })); toggleLamp(); };
   let py = null, pd = 0, pt = 0;
-  const unit = () => 1020 / lampEl.getBoundingClientRect().width;        /* screen px -> svg units */
+  const unit = () => 120 / lampEl.getBoundingClientRect().height;        /* screen px -> svg units */
   cord.addEventListener("pointerdown", e => { py = e.clientY; pd = 0; pt = performance.now(); lampEl.classList.add("pull"); cord.setPointerCapture(e.pointerId); e.preventDefault(); });
-  cord.addEventListener("pointermove", e => { if(py === null) return; pd = Math.max(0, Math.min(120, (e.clientY - py) * unit())); setPull(pd); });
+  cord.addEventListener("pointermove", e => { if(py === null) return; pd = Math.max(0, Math.min(70, (e.clientY - py) * unit())); setPull(pd); });
   const let_go = () => { if(py === null) return; py = null; lampEl.classList.remove("pull"); setPull(0);
-    if(pd > 30 || (pd < 8 && performance.now() - pt < 400)) toggleLamp(); };
+    if(pd > 22 || (pd < 6 && performance.now() - pt < 400)) toggleLamp(); };
   cord.addEventListener("pointerup", let_go); cord.addEventListener("pointercancel", let_go);
   cord.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); yank(); } });
   nameIn.addEventListener("input", () => { lcd.classList.remove("done"); lcd1.textContent = "ENTER YOUR NAME:"; });
